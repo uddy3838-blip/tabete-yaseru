@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食べて痩せる！栄養充足ガイド</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: #fdf9f4;
+      color: #3d3d3d;
+      line-height: 1.8;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f9a875, #f4736a);
+      color: white;
+      text-align: center;
+      padding: 50px 20px 40px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .tagline {
+      display: inline-block;
+      background: white;
+      color: #f4736a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .concept {
+      background: white;
+      max-width: 760px;
+      margin: 40px auto 0;
+      border-radius: 16px;
+      padding: 30px 36px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+
+    .concept h2 {
+      font-size: 1.1rem;
+      color: #f4736a;
+      margin-bottom: 12px;
+    }
+
+    .concept p {
+      font-size: 0.97rem;
+      color: #555;
+    }
+
+    .flow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .flow-item {
+      background: #fff5f0;
+      border: 2px solid #f9a875;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f4736a;
+      text-align: center;
+    }
+
+    .flow-arrow {
+      font-size: 1.3rem;
+      color: #f9a875;
+    }
+
+    .section {
+      max-width: 760px;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #3d3d3d;
+      margin-bottom: 20px;
+      padding-left: 14px;
+      border-left: 5px solid #f4736a;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+      border-top: 5px solid #f9a875;
+      transition: transform 0.2s;
+    }
+
+    .card:hover { transform: translateY(-3px); }
+
+    .card.highlight { border-top-color: #f4736a; }
+    .card.green { border-top-color: #6bbf8e; }
+    .card.blue { border-top-color: #6aadcc; }
+    .card.purple { border-top-color: #a97bd4; }
+    .card.yellow { border-top-color: #e8c94a; }
+
+    .card-icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #3d3d3d;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      background: #fff0eb;
+      color: #f4736a;
+    }
+
+    .card.green .badge { background: #edf7f1; color: #4a9e6b; }
+    .card.blue .badge { background: #eaf4f9; color: #3a8cb0; }
+    .card.purple .badge { background: #f3edfb; color: #8356b8; }
+    .card.yellow .badge { background: #fdf9e3; color: #b89a10; }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .card ul li {
+      font-size: 0.87rem;
+      color: #444;
+      padding: 3px 0;
+    }
+
+    .card ul li::before {
+      content: "✔ ";
+      color: #f9a875;
+    }
+
+    .card.green ul li::before { color: #6bbf8e; }
+    .card.blue ul li::before { color: #6aadcc; }
+    .card.purple ul li::before { color: #a97bd4; }
+    .card.yellow ul li::before { color: #c9a800; }
+
+    .summary {
+      background: linear-gradient(135deg, #fff5f0, #fdf9f4);
+      border-radius: 16px;
+      padding: 30px;
+      margin: 36px auto;
+      max-width: 760px;
+      border: 2px solid #f9c4a0;
+    }
+
+    .summary h2 {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #f4736a;
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .summary-item {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .summary-item .num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #f4736a;
+    }
+
+    .summary-item .label {
+      font-size: 0.78rem;
+      color: #777;
+      margin-top: 2px;
+    }
+
+    .message {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f4736a, #f9a875);
+      color: white;
+    }
+
+    .message h2 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .message p {
+      font-size: 0.95rem;
+      opacity: 0.93;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: #aaa;
+      background: #fdf9f4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="tagline">食べて・整えて・輝く</div>
+    <h1>食べて痩せる！<br>栄養充足ガイド</h1>
+    <p>心も体も元気になるために、まずはこれを摂ろう。<br>栄養が満たされると、代謝が上がり、自然と理想の体に近づきます。</p>
+  </header>
+
+  <!-- コンセプト -->
+  <div class="concept">
+    <h2>なぜ「食べると痩せる」の？</h2>
+    <p>栄養が不足すると、体はエネルギーを作れず代謝が低下。<br>
+    逆に<strong>必要な栄養素をしっかり摂ると</strong>、体がきちんと機能して燃える体になります。</p>
+    <div class="flow">
+      <div class="flow-item">栄養充足</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">エネルギー産生</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">代謝アップ</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">自然と痩せる</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">心も体も元気</div>
+    </div>
+  </div>
+
+  <!-- 栄養素カード -->
+  <div class="section">
+    <div class="section-title">まず摂りたい！7つの栄養素</div>
+    <div class="cards">
+
+      <!-- タンパク質 -->
+      <div class="card highlight">
+        <div class="card-icon">💪</div>
+        <span class="badge">超重要！</span>
+        <h3>タンパク質</h3>
+        <p>筋肉・臓器・ホルモン・酵素のもと。代謝を支える土台です。不足すると体が燃えにくくなり、むくみや疲れの原因にも。</p>
+        <ul>
+          <li>肉・魚・卵・大豆製品</li>
+          <li>毎食必ず取り入れて</li>
+          <li>体重×1〜1.5gを目安に</li>
+        </ul>
+      </div>
+
+      <!-- 糖質（ご飯） -->
+      <div class="card">
+        <div class="card-icon">🍚</div>
+        <span class="badge">適量が大事</span>
+        <h3>糖質（主食はご飯で）</h3>
+        <p>脳と体のメインエネルギー源。抜きすぎると疲れやすく、代謝も低下。<strong>グルテンを避けてご飯を選ぶ</strong>のがポイント。</p>
+        <ul>
+          <li>主食は白米・玄米・もち麦</li>
+          <li>パン・麺類はなるべく控えめに</li>
+          <li>1食こぶし1個分が目安</li>
+        </ul>
+      </div>
+
+      <!-- 良質な脂質 -->
+      <div class="card green">
+        <div class="card-icon">🥑</div>
+        <span class="badge">良質な脂を選ぼう</span>
+        <h3>良質な脂質</h3>
+        <p>ホルモンの材料・細胞膜の構成成分。脂溶性ビタミンの吸収にも欠かせません。種類と量を意識して。</p>
+        <ul>
+          <li>魚（EPA・DHA）、えごま油、亜麻仁油</li>
+          <li>アボカド・ナッツ・オリーブオイル</li>
+          <li>揚げ物・マーガリンは控えめに</li>
+        </ul>
+      </div>
+
+      <!-- 食物繊維 -->
+      <div class="card green">
+        <div class="card-icon">🥦</div>
+        <span class="badge">腸活の要</span>
+        <h3>食物繊維</h3>
+        <p>腸内環境を整え、血糖値の急上昇を防ぐ。免疫・メンタル・代謝すべてに関わる「第二の栄養素」。</p>
+        <ul>
+          <li>野菜・きのこ・海藻・豆類</li>
+          <li>毎食野菜をたっぷり</li>
+          <li>食事の最初に食べると効果的</li>
+        </ul>
+      </div>
+
+      <!-- ビタミン -->
+      <div class="card yellow">
+        <div class="card-icon">🍋</div>
+        <span class="badge">代謝の潤滑油</span>
+        <h3>ビタミン</h3>
+        <p>栄養素をエネルギーに変える「触媒」。特にB群は代謝に直結。不足すると食べても活かせません。</p>
+        <ul>
+          <li>ビタミンB群：豚肉・納豆・卵</li>
+          <li>ビタミンC：野菜・果物</li>
+          <li>ビタミンD：魚・きのこ・日光</li>
+        </ul>
+      </div>
+
+      <!-- ミネラル -->
+      <div class="card purple">
+        <div class="card-icon">🦴</div>
+        <span class="badge">体の調整役</span>
+        <h3>ミネラル</h3>
+        <p>酵素の活性化・骨の形成・ホルモン調整など、体の仕組みを動かすスイッチ。現代人は不足しがち。</p>
+        <ul>
+          <li>鉄：赤身肉・レバー・ほうれん草</li>
+          <li>マグネシウム：ナッツ・海藻・豆類</li>
+          <li>亜鉛：牡蠣・牛肉・かぼちゃの種</li>
+        </ul>
+      </div>
+
+      <!-- 水分 -->
+      <div class="card blue">
+        <div class="card-icon">💧</div>
+        <span class="badge">忘れがちだけど超大事</span>
+        <h3>水分</h3>
+        <p>栄養の運搬・老廃物の排出・体温調節など、あらゆる代謝の媒介。水不足は代謝低下に直結します。</p>
+        <ul>
+          <li>1日1.5〜2L を目安に</li>
+          <li>常温水・白湯がおすすめ</li>
+          <li>起床後すぐ・食事30分前に1杯</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="summary" style="padding: 16px;">
+    <h2>今日から意識したい！1日の食事ポイント</h2>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="num">毎食</div>
+        <div class="label">タンパク質を入れる</div>
+      </div>
+      <div class="summary-item">
+        <div class="num">ご飯</div>
+        <div class="label">主食はグルテンフリーで</div>
+      </div>
+      <div class="summary-item">
+        <div class="num">野菜</div>
+        <div class="label">食事の最初にたっぷり</div>
+      </div>
+      <div class="summary-item">
+        <div class="num">2L</div>
+        <div class="label">こまめに水分補給</div>
+      </div>
+      <div class="summary-item">
+        <div class="num">良い油</div>
+        <div class="label">質のいい脂質を選ぶ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- メッセージ -->
+  <div class="message">
+    <h2>食べることは、自分を大切にすること。</h2>
+    <p>ダイエットは我慢じゃない。<br>
+    体が必要としているものをしっかり食べることで、<br>
+    代謝が上がり、心も体も本来の元気を取り戻せます。<br><br>
+    <strong>まず「食べること」から始めよう！</strong></p>
+  </div>
+
+  <footer>
+    栄養充足ガイド ／ 食べて痩せる・健康的に心も体も元気に
+  </footer>
+
+</body>
+</html>
